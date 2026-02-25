@@ -1,31 +1,43 @@
-.container {
-  background: #f5f7fa;
+.page-bg {
+  background-color: #f5f7fa;
   min-height: 100vh;
-  padding-bottom: 40rpx;
 }
 
-/* 顶部搜索 */
-.header {
+
+.container {
+  padding: 20rpx 30rpx 120rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+/* 内容块 */
+.block {
   background: #fff;
-  padding: 20rpx 30rpx;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  border-radius: 20rpx;
+  padding: 30rpx;
 }
 
 .search-bar {
   display: flex;
+  width: 700rpx;
   align-items: center;
-  background: #f5f7fa;
+  background: #f0f2f5;
   padding: 16rpx 24rpx;
   border-radius: 32rpx;
-  margin-bottom: 20rpx;
 }
 
-.search-bar input {
+.search-input {
   flex: 1;
   margin-left: 12rpx;
   font-size: 28rpx;
+  color: #333;
+}
+
+.tags-section {
+  background: #fff;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
 }
 
 .disease-tags {
@@ -36,7 +48,7 @@
   display: inline-block;
   padding: 12rpx 28rpx;
   margin-right: 16rpx;
-  background: #f5f7fa;
+  background: #f0f2f5;
   border-radius: 28rpx;
   font-size: 26rpx;
   color: #666;
@@ -47,43 +59,60 @@
   color: #fff;
 }
 
-/* 区域样式 */
-.section {
-  margin: 30rpx;
-  background: #fff;
-  border-radius: 24rpx;
-  padding: 30rpx;
+/* ========== 主内容区（统一卡片容器） ========== */
+.main-content {
+  padding: 20rpx 30rpx;
 }
 
-.section-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #333;
+/* 统一内容块样式 */
+.content-block {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 块标题行 */
+.block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 24rpx;
 }
 
-/* 推荐病友 */
-.friend-scroll {
+.block-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.more-link, .create-link {
+  font-size: 26rpx;
+  color: #667eea;
+}
+
+/* ========== 病友推荐（横向滚动） ========== */
+.horizontal-scroll {
   width: 100%;
 }
 
-.friend-list {
+.scroll-list {
   display: flex;
-  gap: 24rpx;
+  gap: 20rpx;
 }
 
 .friend-card {
-  min-width: 200rpx;
+  min-width: 180rpx;
   text-align: center;
-  padding: 24rpx;
-  background: #f9f9f9;
-  border-radius: 20rpx;
+  padding: 24rpx 20rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
   position: relative;
 }
 
 .friend-avatar {
-  width: 100rpx;
-  height: 100rpx;
+  width: 90rpx;
+  height: 90rpx;
   border-radius: 50%;
   margin-bottom: 12rpx;
 }
@@ -95,7 +124,7 @@
   margin-bottom: 6rpx;
 }
 
-.friend-info {
+.friend-tag {
   display: block;
   font-size: 22rpx;
   color: #999;
@@ -105,98 +134,125 @@
 .match-score {
   font-size: 22rpx;
   color: #667eea;
+  background: #f0f3ff;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
 }
 
 .add-btn {
   position: absolute;
-  top: 16rpx;
-  right: 16rpx;
-  width: 48rpx;
-  height: 48rpx;
-  line-height: 48rpx;
+  top: 12rpx;
+  right: 12rpx;
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
   background: #667eea;
   color: #fff;
   border-radius: 50%;
-  font-size: 32rpx;
+  font-size: 28rpx;
   padding: 0;
 }
 
-/* 话题小组 */
-.section-header {
+/* ========== 话题小组（纵向列表） ========== */
+.group-list {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24rpx;
-}
-
-.create-btn {
-  font-size: 26rpx;
-  color: #667eea;
-}
-
-.group-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  flex-direction: column;
   gap: 20rpx;
 }
 
-.group-card {
+.group-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #f8f9fa;
   border-radius: 16rpx;
-  overflow: hidden;
-  background: #f9f9f9;
 }
 
 .group-cover {
-  width: 100%;
-  height: 160rpx;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
 }
 
-.group-info {
-  padding: 16rpx;
+.group-detail {
+  flex: 1;
 }
 
 .group-name {
   display: block;
-  font-size: 28rpx;
+  font-size: 30rpx;
   color: #333;
-  margin-bottom: 8rpx;
+  margin-bottom: 12rpx;
+  font-weight: 500;
 }
 
-.group-heat {
+.group-meta {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.heat {
   font-size: 24rpx;
   color: #ff6b6b;
-  margin-right: 16rpx;
 }
 
-.group-members {
-  font-size: 22rpx;
+.members {
+  font-size: 24rpx;
   color: #999;
 }
 
-/* 动态列表 */
-.moment-card {
+/* ========== 病友动态（紧凑布局） ========== */
+.filter-tabs {
+  display: flex;
+  gap: 24rpx;
+}
+
+.filter-tab {
+  font-size: 28rpx;
+  color: #999;
+  padding-bottom: 8rpx;
+}
+
+.filter-tab.active {
+  color: #667eea;
+  font-weight: 500;
+  border-bottom: 4rpx solid #667eea;
+}
+
+/* 动态项 */
+.moment-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.moment-item {
   padding: 30rpx 0;
-  border-bottom: 2rpx solid #f0f0f0;
+  border-bottom: 1rpx solid #f0f0f0;
 }
 
-.moment-card:last-child {
+.moment-item:last-child {
   border-bottom: none;
+  padding-bottom: 0;
 }
 
-.moment-header {
+/* 作者行 */
+.moment-author {
   display: flex;
   align-items: center;
   margin-bottom: 20rpx;
 }
 
 .author-avatar {
-  width: 80rpx;
-  height: 80rpx;
+  width: 72rpx;
+  height: 72rpx;
   border-radius: 50%;
-  margin-right: 20rpx;
+  margin-right: 16rpx;
 }
 
-.author-info {
+.author-meta {
   flex: 1;
 }
 
@@ -205,97 +261,110 @@
   font-size: 30rpx;
   color: #333;
   font-weight: 500;
+  margin-bottom: 4rpx;
 }
 
-.post-time {
+.post-info {
   font-size: 24rpx;
   color: #999;
 }
 
-.credit-score {
-  font-size: 24rpx;
-  color: #ffd700;
+.credit-badge {
+  font-size: 22rpx;
+  color: #ff9800;
   background: #fff3e0;
   padding: 6rpx 16rpx;
   border-radius: 20rpx;
 }
 
-.moment-content {
+/* 内容区 */
+.moment-body {
+  margin-bottom: 20rpx;
+}
+
+.moment-text {
   display: block;
   font-size: 30rpx;
   color: #333;
   line-height: 1.6;
-  margin-bottom: 20rpx;
+  margin-bottom: 16rpx;
 }
 
-.filter-tip {
+.filter-notice {
   font-size: 24rpx;
   color: #999;
   background: #f5f5f5;
   padding: 12rpx 20rpx;
   border-radius: 8rpx;
-  margin-bottom: 20rpx;
+  margin-bottom: 16rpx;
 }
 
-/* 媒体网格 */
-.media-grid {
+/* 媒体区 */
+.media-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12rpx;
-  margin-bottom: 20rpx;
 }
 
-.media-item {
+.media-img {
   width: 100%;
   height: 200rpx;
   border-radius: 12rpx;
 }
 
-.media-item.single {
+.media-img.single {
   grid-column: span 3;
-  height: 400rpx;
+  height: 360rpx;
 }
 
-/* 语音消息 */
-.voice-message {
+/* 语音 */
+.voice-box {
   display: inline-flex;
   align-items: center;
   background: #e3f2fd;
   padding: 20rpx 40rpx;
   border-radius: 40rpx;
-  margin-bottom: 20rpx;
+  gap: 20rpx;
 }
 
-.voice-icon {
-  font-size: 32rpx;
-  margin-right: 16rpx;
-}
-
-.voice-duration {
+.voice-wave {
   font-size: 28rpx;
+  color: #1976d2;
+  letter-spacing: 4rpx;
+}
+
+.voice-time {
+  font-size: 26rpx;
   color: #1976d2;
 }
 
-/* 互动按钮 */
-.moment-actions {
+/* 互动按钮行 */
+.moment-footer {
   display: flex;
-  gap: 40rpx;
+  gap: 60rpx;
 }
 
-.action-btn {
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
   font-size: 26rpx;
   color: #999;
 }
 
-.action-btn.active {
+.action-item.active {
   color: #ff6b6b;
 }
 
-/* 悬浮聊天 */
+.action-icon {
+  font-size: 32rpx;
+}
+
+/* ========== 悬浮按钮 ========== */
 .fab-chat {
   position: fixed;
-  bottom: 140rpx;
-  right: 40rpx;
+  bottom: 100rpx;
+  right: 30rpx;
   width: 100rpx;
   height: 100rpx;
   background: #667eea;
@@ -304,82 +373,97 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+  z-index: 100;
 }
 
-.chat-icon {
+.fab-icon {
   font-size: 48rpx;
 }
 
-.unread-badge {
+.fab-badge {
   position: absolute;
-  top: -8rpx;
-  right: -8rpx;
+  top: -4rpx;
+  right: -4rpx;
+  min-width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
   background: #ff6b6b;
   color: #fff;
-  font-size: 24rpx;
-  padding: 4rpx 12rpx;
-  border-radius: 20rpx;
+  font-size: 22rpx;
+  text-align: center;
+  padding: 0 10rpx;
+  border-radius: 18rpx;
 }
 
-/* 关怀弹窗 */
-.modal-mask {
+/* ========== 关怀弹窗 ========== */
+.care-modal {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0,0,0,0.6);
+  z-index: 999;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999;
 }
 
-.care-modal {
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  position: relative;
   background: #fff;
-  border-radius: 32rpx;
+  border-radius: 24rpx;
   width: 80%;
-  max-width: 600rpx;
+  max-width: 560rpx;
   overflow: hidden;
   text-align: center;
-  position: relative;
+  z-index: 1;
 }
 
-.care-image {
+.modal-img {
   width: 100%;
-  height: 300rpx;
+  height: 280rpx;
 }
 
-.care-title {
+.modal-title {
   display: block;
-  font-size: 36rpx;
+  font-size: 34rpx;
   font-weight: bold;
   color: #333;
-  margin: 40rpx 30rpx 20rpx;
+  margin: 32rpx 30rpx 16rpx;
 }
 
-.care-desc {
+.modal-desc {
   display: block;
   font-size: 28rpx;
   color: #666;
-  margin: 0 30rpx 40rpx;
-  line-height: 1.6;
+  margin: 0 30rpx 32rpx;
+  line-height: 1.5;
 }
 
-.care-btn {
+.modal-btn {
   width: 80%;
   height: 80rpx;
   line-height: 80rpx;
   background: #667eea;
   color: #fff;
   border-radius: 40rpx;
-  margin-bottom: 30rpx;
+  margin-bottom: 24rpx;
+  font-size: 30rpx;
 }
 
-.care-close {
+.modal-close {
   position: absolute;
-  top: 20rpx;
-  right: 20rpx;
+  top: 16rpx;
+  right: 16rpx;
   width: 48rpx;
   height: 48rpx;
   line-height: 48rpx;
