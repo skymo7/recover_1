@@ -1,0 +1,86 @@
+.title{
+  display: flex;
+  margin: 15rpx;
+  justify-content: center;
+  font-size: 50rpx;
+  font-weight: bold;
+}
+/* login.wxss */
+.container {
+  padding: 40rpx;
+  background: #fff;
+  min-height: 100vh;
+}
+
+
+
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+
+.input-icon {
+  width: 75rpx;
+  height: 75rpx;
+  margin-right: 20rpx;
+}
+
+.input-field {
+  display: flex; /* 启用Flexbox布局，默认子元素水平排列 */
+  padding: 15rpx; /* 内边距：内容与容器边缘保留15rpx空白 */
+  border: 1rpx solid #eeeeee; /* 灰色细边框，分隔不同商铺项 */
+  border-radius: 8rpx;
+  margin: 40rpx;
+  box-shadow: 1rpx 1rpx 15rpx #ddd;
+  flex-direction: column; /* 子元素垂直排列（标题、电话、地址） */
+  justify-content: space-around; /* 垂直方向均匀分布内容 */
+  font-size: 40rpx; /* 信息文本字号 */
+  background: transparent;
+  color: #333;              /* 输入内容颜色 */
+  font-family: -apple-system, sans-serif; /* 统一字体 */
+}
+
+.remember-box {
+  display: flex;
+  align-items: center;
+  margin: 40rpx 0;
+}
+
+.checkbox {
+  transform: scale(0.7);
+  margin-right: 10rpx;
+}
+
+.remember-text {
+  color: #666;
+  font-size: 35rpx;
+}
+
+.login-btn {
+  width: 100%;
+  height: 80rpx;
+  font-size: 32rpx;
+  border-radius: 8rpx;
+  background: #007aff;
+  color: white;
+  margin-top: 60rpx;
+}
+
+.register-box {
+  text-align: center;
+  margin: 60rpx;
+}
+
+.register-link {
+  color: #007aff;
+  font-size: 35rpx;
+  text-decoration: underline;
+}
+.error-msg {
+  color: #ff4d4f;
+  font-size: 30rpx;
+  min-height: 36rpx;  /* 固定占位高度，避免布局抖动 */
+  line-height: 36rpx;
+}

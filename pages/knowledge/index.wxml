@@ -1,0 +1,100 @@
+<view class="container">
+  <!-- 顶部搜索与ICD-10分类 -->
+  <view class="header">
+    <view class="search-bar">
+      <icon type="search" size="16" color="#999" />
+      <input placeholder="搜索疾病、症状或康复方法" bindinput="onSearch" />
+    </view>
+    
+    <!-- ICD-10疾病分类 -->
+    <scroll-view class="icd-tabs" scroll-x>
+      <view class="icd-tab {{currentICD === 'all' ? 'active' : ''}}" bindtap="switchICD" data-icd="all">全部</view>
+      <view wx:for="{{icdCategories}}" wx:key="code" class="icd-tab {{currentICD === item.code ? 'active' : ''}}" bindtap="switchICD" data-icd="{{item.code}}">{{item.name}}</view>
+    </scroll-view>
+  </view>
+
+  <!-- 三级内容体系标签 -->
+  <view class="level-tabs">
+    <view class="level-tab {{currentLevel === 'beginner' ? 'active' : ''}}" bindtap="switchLevel" data-level="beginner">
+      <text class="tab-icon">🌱</text>
+      <text>新手必看</text>
+    </view>
+    <view class="level-tab {{currentLevel === 'intermediate' ? 'active' : ''}}" bindtap="switchLevel" data-level="intermediate">
+      <text class="tab-icon">📈</text>
+      <text>进阶技巧</text>
+    </view>
+    <view class="level-tab {{currentLevel === 'expert' ? 'active' : ''}}" bindtap="switchLevel" data-level="expert">
+      <text class="tab-icon">👨‍⚕️</text>
+      <text>专家专栏</text>
+    </view>
+  </view>
+
+  <!-- 知识卡片列表 -->
+  <scroll-view class="content-list" scroll-y bindscrolltolower="onLoadMore">
+    <view wx:for="{{knowledgeList}}" wx:key="id" class="knowledge-card" bindtap="viewDetail" data-id="{{item.id}}">
+      <!-- 审核状态 -->
+      <view wx:if="{{item.auditStatus}}" class="audit-badge {{item.auditStatus}}">
+        {{item.auditStatusTxt}}
+      </view>
+      
+      <!-- 内容类型标签 -->
+      <view class="content-type {{item.type}}">
+        <text>{{item.typeIcon}}</text>
+        <text>{{item.typeTxt}}</text>
+      </view>
+      
+      <!-- 封面 -->
+      <image wx:if="{{item.cover}}" class="card-cover" src="{{item.cover}}" mode="aspectFill" />
+      
+      <view class="card-body">
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-summary">{{item.summary}}</text>
+        
+        <!-- 关联知识网络 -->
+        <view wx:if="{{item.related.length > 0}}" class="related-tags">
+          <text wx:for="{{item.related}}" wx:for-item="rel" wx:key="id" class="related-tag">{{rel.title}}</text>
+        </view>
+        
+        <view class="card-footer">
+          <view class="author-info">
+            <image class="author-avatar" src="{{item.author.avatar}}" />
+            <text class="author-name">{{item.author.name}}</text>
+            <text wx:if="{{item.author.isExpert}}" class="expert-badge">专家</text>
+          </view>
+          <view class="card-stats">
+            <text>👁 {{item.views}}</text>
+            <text>👍 {{item.likes}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 上传心得按钮 -->
+  <view class="fab-upload" bindtap="uploadExperience">
+    <text>+</text>
+  </view>
+</view>
+
+<!-- 三级审核状态说明弹窗 -->
+<view wx:if="{{showAuditModal}}" class="modal-mask" bindtap="closeAuditModal">
+  <view class="audit-modal" catchtap="preventBubble">
+    <text class="modal-title">内容审核中</text>
+    <view class="audit-steps">
+      <view class="audit-step {{auditStep >= 1 ? 'active' : ''}}">
+        <text class="step-num">1</text>
+        <text>AI初审</text>
+      </view>
+      <view class="audit-step {{auditStep >= 2 ? 'active' : ''}}">
+        <text class="step-num">2</text>
+        <text>专家复审</text>
+      </view>
+      <view class="audit-step {{auditStep >= 3 ? 'active' : ''}}">
+        <text class="step-num">3</text>
+        <text>平台终审</text>
+      </view>
+    </view>
+    <text class="audit-tip">您的康复心得正在审核中，预计24小时内完成</text>
+    <button class="modal-btn" bindtap="closeAuditModal">知道了</button>
+  </view>
+</view>

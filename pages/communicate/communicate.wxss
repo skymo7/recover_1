@@ -1,0 +1,390 @@
+.container {
+  background: #f5f7fa;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 顶部搜索 */
+.header {
+  background: #fff;
+  padding: 20rpx 30rpx;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #f5f7fa;
+  padding: 16rpx 24rpx;
+  border-radius: 32rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-bar input {
+  flex: 1;
+  margin-left: 12rpx;
+  font-size: 28rpx;
+}
+
+.disease-tags {
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  background: #f5f7fa;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.tag.active {
+  background: #667eea;
+  color: #fff;
+}
+
+/* 区域样式 */
+.section {
+  margin: 30rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+/* 推荐病友 */
+.friend-scroll {
+  width: 100%;
+}
+
+.friend-list {
+  display: flex;
+  gap: 24rpx;
+}
+
+.friend-card {
+  min-width: 200rpx;
+  text-align: center;
+  padding: 24rpx;
+  background: #f9f9f9;
+  border-radius: 20rpx;
+  position: relative;
+}
+
+.friend-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-bottom: 12rpx;
+}
+
+.friend-name {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.friend-info {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.match-score {
+  font-size: 22rpx;
+  color: #667eea;
+}
+
+.add-btn {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  background: #667eea;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 32rpx;
+  padding: 0;
+}
+
+/* 话题小组 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.create-btn {
+  font-size: 26rpx;
+  color: #667eea;
+}
+
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.group-card {
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #f9f9f9;
+}
+
+.group-cover {
+  width: 100%;
+  height: 160rpx;
+}
+
+.group-info {
+  padding: 16rpx;
+}
+
+.group-name {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.group-heat {
+  font-size: 24rpx;
+  color: #ff6b6b;
+  margin-right: 16rpx;
+}
+
+.group-members {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 动态列表 */
+.moment-card {
+  padding: 30rpx 0;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.moment-card:last-child {
+  border-bottom: none;
+}
+
+.moment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.author-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.author-info {
+  flex: 1;
+}
+
+.author-name {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.post-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.credit-score {
+  font-size: 24rpx;
+  color: #ffd700;
+  background: #fff3e0;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.moment-content {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+.filter-tip {
+  font-size: 24rpx;
+  color: #999;
+  background: #f5f5f5;
+  padding: 12rpx 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 媒体网格 */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.media-item {
+  width: 100%;
+  height: 200rpx;
+  border-radius: 12rpx;
+}
+
+.media-item.single {
+  grid-column: span 3;
+  height: 400rpx;
+}
+
+/* 语音消息 */
+.voice-message {
+  display: inline-flex;
+  align-items: center;
+  background: #e3f2fd;
+  padding: 20rpx 40rpx;
+  border-radius: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.voice-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.voice-duration {
+  font-size: 28rpx;
+  color: #1976d2;
+}
+
+/* 互动按钮 */
+.moment-actions {
+  display: flex;
+  gap: 40rpx;
+}
+
+.action-btn {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.action-btn.active {
+  color: #ff6b6b;
+}
+
+/* 悬浮聊天 */
+.fab-chat {
+  position: fixed;
+  bottom: 140rpx;
+  right: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: #667eea;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+}
+
+.chat-icon {
+  font-size: 48rpx;
+}
+
+.unread-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+/* 关怀弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.care-modal {
+  background: #fff;
+  border-radius: 32rpx;
+  width: 80%;
+  max-width: 600rpx;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+}
+
+.care-image {
+  width: 100%;
+  height: 300rpx;
+}
+
+.care-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin: 40rpx 30rpx 20rpx;
+}
+
+.care-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin: 0 30rpx 40rpx;
+  line-height: 1.6;
+}
+
+.care-btn {
+  width: 80%;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: #667eea;
+  color: #fff;
+  border-radius: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.care-close {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 28rpx;
+}

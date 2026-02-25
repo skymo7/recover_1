@@ -1,0 +1,110 @@
+<!--pages/load/load.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">执行康复训练</text>
+    <text class="subtitle">记录训练过程并上传</text>
+  </view>
+
+  <!-- 训练按钮区域 -->
+  <view class="training-section">
+    <view class="start-btn" bindtap="onStartTraining">
+      <text class="btn-icon">▶</text>
+      <text class="btn-text">开始训练记录</text>
+    </view>
+  </view>
+
+  <!-- 媒体预览区域 -->
+  <view wx:if="{{mediaFiles.length > 0}}" class="preview-section">
+    <text class="section-title">训练记录预览</text>
+    <scroll-view class="preview-scroll" scroll-x>
+      <view class="preview-list">
+        <block wx:for="{{mediaFiles}}" wx:key="tempFilePath">
+          <view class="media-item">
+            <!-- 图片预览 -->
+            <block wx:if="{{item.type === 'image'}}">
+              <image src="{{item.tempFilePath}}" mode="aspectFill" class="preview-image" />
+            </block>
+            
+            <!-- 视频预览 -->
+            <block wx:if="{{item.type === 'video'}}">
+              <video 
+                src="{{item.tempFilePath}}" 
+                class="preview-video"
+                controls
+                object-fit="cover"
+              ></video>
+              <view class="video-duration">{{item.duration}}</view>
+            </block>
+            
+            <!-- 删除按钮 -->
+            <view class="delete-btn" bindtap="onDeleteMedia" data-index="{{index}}">×</view>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 上传控制区域 -->
+  <view wx:if="{{mediaFiles.length > 0}}" class="upload-section">
+    <!-- 自动上传开关 -->
+    <view class="auto-upload-control">
+      <text class="control-label">自动上传</text>
+      <switch checked="{{autoUpload}}" bindchange="onAutoUploadChange" />
+    </view>
+
+    <!-- 手动上传按钮（非自动模式） -->
+    <button 
+      wx:if="{{!autoUpload}}" 
+      class="manual-upload-btn {{uploadStatus === 'ready' ? '' : 'disabled'}}"
+      bindtap="onManualUpload"
+      disabled="{{uploadStatus !== 'ready'}}"
+    >
+      <text wx:if="{{uploadStatus === 'ready'}}">上传训练数据</text>
+      <text wx:elif="{{uploadStatus === 'uploading'}}">上传中...</text>
+      <text wx:elif="{{uploadStatus === 'success'}}">上传成功</text>
+    </button>
+
+    <!-- 上传进度 -->
+    <view wx:if="{{uploadStatus === 'uploading'}}" class="progress-bar">
+      <view class="progress-fill" style="width: {{uploadProgress}}"></view>
+      <text class="progress-text">{{uploadProgress}}%</text>
+    </view>
+  </view>
+
+  <!-- 上传状态提示 -->
+  <view wx:if="{{uploadStatus === 'success'}}" class="success-tip">
+    <icon type="success" size="20" color="#4caf50" />
+    <text class="success-text">训练数据上传成功，医生将查看您的记录</text>
+  </view>
+
+  <!-- 历史记录入口 -->
+  <view class="history-entry" bindtap="onViewHistory">
+    <text>查看历史训练记录</text>
+    <text class="arrow">→</text>
+  </view>
+</view>
+
+<!-- 媒体选择弹窗 -->
+<view wx:if="{{showMediaOptions}}" class="modal-mask" bindtap="onCloseModal">
+  <view class="modal-content" catchtap="preventBubble">
+    <text class="modal-title">选择记录方式</text>
+    <view class="option-list">
+      <view class="option-item" bindtap="chooseMedia" data-type="camera">
+        <text class="option-icon">📷</text>
+        <view class="option-info">
+          <text class="option-title">拍照记录</text>
+          <text class="option-desc">拍摄训练动作照片</text>
+        </view>
+      </view>
+      <view class="option-item" bindtap="chooseMedia" data-type="video">
+        <text class="option-icon">🎥</text>
+        <view class="option-info">
+          <text class="option-title">视频记录</text>
+          <text class="option-desc">录制训练过程视频</text>
+        </view>
+      </view>
+    </view>
+    <view class="modal-cancel" bindtap="onCloseModal">取消</view>
+  </view>
+</view>

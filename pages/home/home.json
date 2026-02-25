@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "newbar": "/components/newbar/newbar"
+  }
+}

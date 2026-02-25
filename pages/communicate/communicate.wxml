@@ -1,0 +1,103 @@
+<view class="container">
+  <!-- 顶部搜索与标签 -->
+  <view class="header">
+    <view class="search-bar">
+      <icon type="search" size="16" color="#999" />
+      <input placeholder="搜索病友、话题或小组" bindinput="onSearch" />
+    </view>
+    <scroll-view class="disease-tags" scroll-x>
+      <view class="tag {{currentTag === 'all' ? 'active' : ''}}" bindtap="switchTag" data-tag="all">全部</view>
+      <view wx:for="{{diseaseTags}}" wx:key="id" class="tag {{currentTag === item.id ? 'active' : ''}}" bindtap="switchTag" data-tag="{{item.id}}">{{item.name}}</view>
+    </scroll-view>
+  </view>
+
+  <!-- 推荐病友（相似病程匹配） -->
+  <view class="section" wx:if="{{recommendedFriends.length > 0}}">
+    <view class="section-title">相似病友推荐</view>
+    <scroll-view scroll-x class="friend-scroll">
+      <view class="friend-list">
+        <view wx:for="{{recommendedFriends}}" wx:key="id" class="friend-card" bindtap="viewProfile" data-id="{{item.id}}">
+          <image class="friend-avatar" src="{{item.avatar}}" />
+          <text class="friend-name">{{item.name}}</text>
+          <text class="friend-info">{{item.disease}} · {{item.stage}}</text>
+          <text class="match-score">匹配度{{item.matchScore}}%</text>
+          <button class="add-btn" catchtap="addFriend" data-id="{{item.id}}">+</button>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 话题小组 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门话题</text>
+      <text class="create-btn" bindtap="createGroup">+ 创建小组</text>
+    </view>
+    <view class="group-grid">
+      <view wx:for="{{hotGroups}}" wx:key="id" class="group-card" bindtap="enterGroup" data-id="{{item.id}}">
+        <image class="group-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="group-info">
+          <text class="group-name">{{item.name}}</text>
+          <text class="group-heat">🔥 {{item.heat}}热度</text>
+          <text class="group-members">{{item.members}}人参与</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 动态信息流 -->
+  <view class="section">
+    <view class="section-title">病友动态</view>
+    <view class="moment-list">
+      <view wx:for="{{moments}}" wx:key="id" class="moment-card" bindtap="viewMoment" data-id="{{item.id}}">
+        <view class="moment-header">
+          <image class="author-avatar" src="{{item.author.avatar}}" />
+          <view class="author-info">
+            <text class="author-name">{{item.author.name}}</text>
+            <text class="post-time">{{item.time}}</text>
+          </view>
+          <text class="credit-score">信用{{item.author.credit}}</text>
+        </view>
+        
+        <text class="moment-content">{{item.content}}</text>
+        
+        <!-- 敏感词过滤提示 -->
+        <view wx:if="{{item.filtered}}" class="filter-tip">部分内容已过滤</view>
+        
+        <!-- 图片/视频 -->
+        <view class="media-grid" wx:if="{{item.media.length > 0}}">
+          <image wx:for="{{item.media}}" wx:for-item="media" wx:key="index" src="{{media.url}}" class="media-item {{item.media.length === 1 ? 'single' : ''}}" mode="aspectFill" bindtap="previewImage" data-urls="{{item.media}}" data-current="{{media.url}}" />
+        </view>
+        
+        <!-- 语音消息 -->
+        <view wx:if="{{item.voice}}" class="voice-message" bindtap="playVoice" data-url="{{item.voice.url}}">
+          <text class="voice-icon">🎤</text>
+          <text class="voice-duration">{{item.voice.duration}}s</text>
+        </view>
+        
+        <view class="moment-actions">
+          <text class="action-btn {{item.liked ? 'active' : ''}}" bindtap="toggleLike" data-id="{{item.id}}">👍 {{item.likes}}</text>
+          <text class="action-btn">💬 {{item.comments}}</text>
+          <text class="action-btn">↗️ 分享</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮聊天入口 -->
+  <view class="fab-chat" bindtap="enterChat">
+    <text class="chat-icon">💬</text>
+    <text wx:if="{{unreadCount > 0}}" class="unread-badge">{{unreadCount}}</text>
+  </view>
+</view>
+
+<!-- 关怀提醒弹窗 -->
+<view wx:if="{{showCareModal}}" class="modal-mask">
+  <view class="care-modal">
+    <image class="care-image" src="{{careContent.image}}" mode="aspectFill" />
+    <text class="care-title">{{careContent.title}}</text>
+    <text class="care-desc">{{careContent.desc}}</text>
+    <button class="care-btn" bindtap="closeCareModal">立即查看</button>
+    <text class="care-close" bindtap="closeCareModal">✕</text>
+  </view>
+</view>

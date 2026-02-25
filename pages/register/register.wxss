@@ -1,0 +1,145 @@
+.container1 {
+  padding: 40rpx 40rpx 60rpx;
+  /* background-color: #fff; */
+  min-height: 100vh;
+}
+
+/* 头部 */
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5rpx;
+
+}
+
+.title {
+  font-size: 60rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.login-link {
+  font-size: 40rpx;
+  color: #1989fa;
+}
+
+/* 表单 */
+.form-item {
+  margin-top: 80rpx;
+  margin-bottom: 40rpx;  /* 只在底部留间距 */
+}
+
+
+.label {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  height: 88rpx;
+  font-size: 30rpx;
+  border-bottom: 2rpx solid #e5e5e5;
+  padding: 0 10rpx;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-bottom-color: #1989fa;
+}
+
+.placeholder {
+  color: #c0c4cc;
+  font-size: 30rpx;
+}
+
+/* 密码可见性图标 */
+.eye-icon {
+  position: absolute;
+  right: 10rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32rpx;
+  color: #969799;
+}
+
+/* 验证码行 */
+.verify-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.verify-row input {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.get-code-btn {
+  width: 200rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 26rpx;
+  color: #fff;
+  background-color: #1989fa;
+  border-radius: 8rpx;
+  padding: 0;
+}
+
+.get-code-btn.disabled {
+  background-color: #c8c9cc;
+}
+
+/* 错误提示 */
+.error-msg {
+  margin-top: 20rpx;
+  color: #ee0a24;
+  font-size: 26rpx;
+}
+
+/* 注册按钮 */
+.register-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  margin-top: 60rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  background-color: #1989fa;
+  border-radius: 44rpx;
+}
+
+.register-btn.disabled {
+  background-color: #c8c9cc;
+}
+
+/* 用户协议 */
+.agreement {
+  position: absolute;
+  bottom: 40rpx;
+  left: 40rpx;
+  right: 40rpx;
+  font-size: 24rpx;
+  color: #969799;
+}
+
+.agreement-label {
+  display: flex;
+  align-items: flex-start;
+}
+
+checkbox {
+  transform: scale(0.7);
+  margin-right: 8rpx;
+}
+
+.link {
+  display: inline;
+  color: #1989fa;
+}

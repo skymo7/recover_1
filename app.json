@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/home/home",
+    "pages/load/load",
+    "pages/results/feedback",
+    "pages/knowledge/index",
+    "pages/communicate/communicate",
+    "pages/individual/individual",
+    "pages/index/index",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "backgroundColor": "#efefef",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "康复患者居家训练指导系统",
+    "navigationBarBackgroundColor": "#c1dda9",
+    "onReachBottomDistance": 50
+  },
+  "tabBar": {
+    "list":[
+      {
+        "pagePath":"pages/home/home",
+        "text": "首页",
+        "iconPath": "/pages/small/1.png",
+        "selectedIconPath": "/pages/small/2.png"
+      },
+      {
+        "pagePath":"pages/load/load",
+        "text": "训练与上传",
+        "iconPath": "/pages/small/3.png",
+        "selectedIconPath": "/pages/small/4.png"
+      },
+      {
+        "pagePath":"pages/communicate/communicate",
+        "text": "康复社交",
+        "iconPath": "/pages/small/5.png",
+        "selectedIconPath": "/pages/small/6.png"
+      },
+      {
+        "pagePath":"pages/individual/individual",
+        "text": "个人信息",
+        "iconPath": "/pages/small/5.png",
+        "selectedIconPath": "/pages/small/6.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

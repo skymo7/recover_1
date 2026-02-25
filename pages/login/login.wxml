@@ -1,0 +1,59 @@
+<view class="container">
+ 
+  <view class="title"><text>欢迎登录</text></view>
+  
+  <!-- 账号输入 -->
+  <view class="input-group">
+    <image src="/pages/p/1.png" class="input-icon"></image>
+    <input 
+      type="text" 
+      placeholder="请输入手机号或身份证号" 
+      maxlength="18"
+      value="{{account}}"
+      bindinput="onAccountInput"
+      class="input-field"
+    />
+  </view>
+
+  <!-- 密码输入 -->
+  <view class="input-group">
+    <image src="/pages/p/2.png" class="input-icon"></image>
+    <input 
+      type="password" 
+      placeholder="请输入6-12位密码" 
+      maxlength="12"
+      value="{{password}}"
+      bindinput="onPasswordInput"
+      class="input-field"
+    />
+  </view>
+  <view class="error-msg">{{errorMsg}}</view>
+
+  <view class="remember-box">
+    <checkbox 
+      checked="{{remember}}"
+      bindchange="onRememberChange"
+      class="checkbox"
+    />
+    <text class="remember-text">自动登录</text>
+  </view>
+
+  <!-- 登录按钮 -->
+  <button 
+    class="login-btn" 
+    type="primary" 
+    disabled="{{!isFormValid}}"
+    bindtap="onLogin"
+  >
+    登录
+  </button>
+
+  <!-- 注册按钮 -->
+  <view class="register-box">
+    <navigator url="/pages/register/register" class="register-link">
+      还没有账号？立即注册
+    </navigator>
+  </view>
+
+  
+</view>

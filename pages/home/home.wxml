@@ -1,0 +1,57 @@
+<!-- pages/index/index.wxml -->
+<!-- <newbar title="康复患者居家训练指导系统" showBack="{{true}}"></newbar> -->
+
+<view class="home-container">
+  <!-- 顶部欢迎区 -->
+  <view class="header">
+    <text class="welcome-text">欢迎使用康复居家训练指导系统</text>
+    <text class="sub-title">请选择功能模块</text>
+  </view>
+
+  <!-- 功能卡片网格 -->
+  <view class="card-grid">
+    <!-- 卡片1：患者信息登记 -->
+    <view class="func-card" bindtap="navigateTo" data-page="register">
+      <view class="card-icon register-icon">📝</view>
+      <text class="card-title">登记</text>
+      <text class="card-desc">患者信息登记</text>
+    </view>
+
+    <!-- 卡片2：执行康复方案 -->
+    <view class="func-card" bindtap="navigateTo" data-page="training">
+      <view class="card-icon training-icon">💪</view>
+      <text class="card-title">训练</text>
+      <text class="card-desc">执行方案并上传数据</text>
+    </view>
+
+    <!-- 卡片3：查看训练结果 -->
+    <view class="func-card" bindtap="navigateTo" data-page="results">
+      <view class="card-icon results-icon">📊</view>
+      <text class="card-title">结果</text>
+      <text class="card-desc">查看结果与医生反馈</text>
+    </view>
+
+    <!-- 卡片4：康复知识共享 -->
+    <view class="func-card" bindtap="navigateTo" data-page="knowledge">
+      <view class="card-icon knowledge-icon">📚</view>
+      <text class="card-title">小知识</text>
+      <text class="card-desc">康复知识共享专区</text>
+    </view>
+  </view>
+
+  <!-- 快捷统计 -->
+  <view class="stats-section">
+    <view class="stat-item">
+      <text class="stat-number">12</text>
+      <text class="stat-label">本周训练</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">89%</text>
+      <text class="stat-label">完成率</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">3</text>
+      <text class="stat-label">医生留言</text>
+    </view>
+  </view>
+</view>

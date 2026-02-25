@@ -1,0 +1,111 @@
+<view class="container">
+  <!-- 顶部用户信息卡片（更简洁） -->
+  <view class="user-card">
+    <view class="avatar-section">
+      <image class="avatar" src="{{userInfo.avatar || 'https://myapp-images-1390328402.cos.ap-guangzhou.myqcloud.com/images/small/default-avatar.png'}}" mode="aspectFill" />
+      <view class="level-badge">Lv.{{userInfo.level || 1}}</view>
+      <!-- 等级进度 -->
+    <view class="stat-card level-card">
+      <text class="stat-label">等级进度 {{levelProgress}}%</text>
+      <view class="mini-progress">
+        <view class="mini-progress-fill" style="width: {{levelProgress}}"></view>
+      </view>
+    </view>
+    </view>
+    <view class="mes">
+    <text class="user-name">{{userInfo.name}}</text>
+    <text class="user-phone">{{userInfo.phone}}</text>
+    
+    <!-- 基本信息标签化 -->
+    <view class="info-tags">
+      <text class="info-tag">{{userInfo.gender === 'male' ? '男' : '女'}}</text>
+      <text class="info-tag">{{userInfo.age}}岁</text>
+      <text class="info-tag">{{userInfo.recoveryStage || '康复初期'}}</text>
+    </view>
+    </view>
+  </view>
+
+  <!-- 核心数据面板（网格布局） -->
+  <view class="stats-grid">
+    <!-- 积分 -->
+    <!-- <view class="stat-card points-card">
+      <text class="stat-value">{{userInfo.points}}</text>
+      <text class="stat-label">当前积分</text>
+      <button class="stat-btn" bindtap="navigateToShop">兑换</button>
+    </view> -->
+    
+    
+  </view>
+
+  <!-- 主要功能按钮（横向排布，图标+文字） -->
+  <view class="main-actions">
+    <button class="action-btn" bindtap="viewTrainingResults">
+      <text class="btn-icon">📊</text>
+      <text class="btn-label">训练结果</text>
+    </button>
+    <button class="action-btn" bindtap="switchUser">
+      <text class="btn-icon">🔄</text>
+      <text class="btn-label">切换用户</text>
+    </button>
+  </view>
+
+  <!-- 成就勋章区域（横向滚动，更紧凑） -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">成就勋章</text>
+      <text class="section-subtitle">{{unlockedMedals}}/{{totalMedals}}</text>
+    </view>
+    <scroll-view class="medals-scroll" scroll-x>
+      <view class="medals-list">
+        <view wx:for="{{medals}}" wx:key="id" class="medal-item {{item.unlocked ? '' : 'locked'}}" bindtap="onMedalClick" data-medal="{{item}}">
+          <image class="medal-icon" src="{{item.unlocked ? item.icon : item.lockedIcon}}" />
+          <text class="medal-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 任务链（纵向列表，更清爽） -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">每日任务</text>
+      <text class="section-subtitle">+{{todayPoints}}积分</text>
+    </view>
+    <view class="task-list">
+      <view wx:for="{{dailyTasks}}" wx:key="id" class="task-item {{item.completed ? 'completed' : ''}}" bindtap="onTaskClick" data-task="{{item}}">
+        <view class="task-left">
+          <text class="task-name">{{item.name}}</text>
+          <view class="task-progress-bar" wx:if="{{!item.completed}}">
+            <view class="task-progress-fill" style="width: {{item.current / item.total * 100}}"></view>
+          </view>
+        </view>
+        <view class="task-right">
+          <text class="task-points">+{{item.points}}</text>
+          <text wx:if="{{item.completed}}" class="task-status-icon">✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出按钮（独立区域，更醒目） -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="logout">
+      <text class="logout-icon">🚪</text>
+      <text>退出登录</text>
+    </button>
+  </view>
+</view>
+
+<!-- 成就弹窗（更简洁） -->
+<view wx:if="{{showAchievementModal}}" class="modal-mask" bindtap="closeModal">
+  <view class="modal-content" catchtap="preventBubble">
+    <image class="modal-medal-icon" src="{{newAchievement.icon}}" />
+    <text class="modal-title">成就解锁！</text>
+    <text class="modal-name">{{newAchievement.name}}</text>
+    <view class="modal-reward">
+      <text class="reward-label">获得奖励：</text>
+      <text class="reward-points">+{{newAchievement.points}}积分</text>
+    </view>
+    <button class="modal-btn" bindtap="closeModal">确定</button>
+  </view>
+</view>

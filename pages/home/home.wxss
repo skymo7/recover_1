@@ -1,0 +1,127 @@
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #e3f2fd 0%, #f5f7fa 100%);
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部欢迎区 */
+.header {
+  text-align: center;
+  font-size: 100rpx;
+  margin-bottom: 60rpx;
+  padding-top: 40rpx;
+}
+
+.welcome-text {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1976d2;
+  margin-bottom: 12rpx;
+}
+
+.sub-title {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 卡片网格布局 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30rpx;
+  margin-bottom: 60rpx;
+}
+
+/* 功能卡片 */
+.func-card {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.func-card:active {
+  transform: scale(0.96);
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.12);
+}
+
+/* 卡片图标 */
+.card-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50rpx;
+  margin-bottom: 24rpx;
+}
+
+.register-icon {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.training-icon {
+  background-color: #fce4ec;
+  color: #e91e63;
+}
+
+.results-icon {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.knowledge-icon {
+  background-color: #fff3e0;
+  color: #ff9800;
+}
+
+/* 卡片文字 */
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.card-desc {
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* 统计区域 */
+.stats-section {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  display: flex;
+  justify-content: space-around;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1976d2;
+  margin-bottom: 6rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
