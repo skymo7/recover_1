@@ -23,11 +23,18 @@
     "miniprogram": {
       "list": [
         {
-          "name": "pages/communicate/communicate",
-          "pathName": "pages/communicate/communicate",
+          "name": "pages/patient/register",
+          "pathName": "pages/patient/register",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "pages/communicate/communicate",
+          "pathName": "pages/communicate/communicate",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

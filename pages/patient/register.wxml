@@ -1,2 +1,289 @@
 <!--pages/patient/register.wxml-->
-<text>pages/patient/register.wxml</text>
+<view class="container">
+  <!-- 个人基本信息 -->
+  <view class="section">
+    <view class="section-title">个人基本信息</view>
+    <view class="form-grid">
+      <view class="form-item">
+        <text class="label">姓名</text>
+        <input class="input" placeholder="请输入姓名" bindinput="bindNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">性别</text>
+        <picker class="picker" bindchange="bindGenderChange" value="{{genderIndex}}" range="{{genderArray}}">
+          <view class="picker-text">{{genderArray[genderIndex]}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">年龄</text>
+        <input class="input" type="number" placeholder="请输入年龄" bindinput="bindAgeInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">身高(cm)</text>
+        <input class="input" type="number" placeholder="请输入身高" bindinput="bindHeightInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">体重(kg)</text>
+        <input class="input" type="number" placeholder="请输入体重" bindinput="bindWeightInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">联系方式</text>
+        <input class="input" placeholder="请输入联系方式" bindinput="bindContactInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">紧急联系人</text>
+        <input class="input" placeholder="请输入紧急联系人" bindinput="bindEmergencyContactInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">紧急联系电话</text>
+        <input class="input" placeholder="请输入紧急联系电话" bindinput="bindEmergencyPhoneInput" />
+      </view>
+      <view class="form-item full-width">
+        <text class="label">家庭住址</text>
+        <input class="input" placeholder="请输入家庭住址" bindinput="bindAddressInput" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 疾病信息 -->
+  <view class="section">
+    <view class="section-title">疾病信息</view>
+    <view class="form-grid">
+      <view class="form-item">
+        <text class="label">疾病名称</text>
+        <input class="input" placeholder="请输入疾病名称" bindinput="bindDiseaseNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">详细内容</text>
+        <input class="input" placeholder="请输入详细内容" bindinput="bindDiseaseDetailInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">确诊日期</text>
+        <input class="input" placeholder="请输入确诊日期" bindinput="bindDiagnosisDateInput" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 既往史 -->
+  <view class="section">
+    <view class="section-title">既往史</view>
+    
+    <!-- 既往史-疾病 -->
+    <view class="sub-section">
+      <view class="sub-section-title">既往史-疾病</view>
+      <view class="radio-group">
+        <radio-group bindchange="bindPastDiseaseChange">
+          <label class="radio-item">
+            <radio value="无" checked="{{pastDisease === '无'}}" />
+            <text>无</text>
+          </label>
+          <label class="radio-item">
+            <radio value="有" checked="{{pastDisease === '有'}}" />
+            <text>有</text>
+          </label>
+        </radio-group>
+      </view>
+      <view class="form-grid" wx:if="{{pastDisease === '有'}}">
+        <view class="form-item">
+          <text class="label">疾病名称</text>
+          <input class="input" placeholder="请输入疾病名称" bindinput="bindPastDiseaseNameInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">详细内容</text>
+          <input class="input" placeholder="请输入详细内容" bindinput="bindPastDiseaseDetailInput" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 既往史-手术 -->
+    <view class="sub-section">
+      <view class="sub-section-title">既往史-手术</view>
+      <view class="radio-group">
+        <radio-group bindchange="bindPastSurgeryChange">
+          <label class="radio-item">
+            <radio value="无" checked="{{pastSurgery === '无'}}" />
+            <text>无</text>
+          </label>
+          <label class="radio-item">
+            <radio value="有" checked="{{pastSurgery === '有'}}" />
+            <text>有</text>
+          </label>
+        </radio-group>
+      </view>
+      <view class="form-grid" wx:if="{{pastSurgery === '有'}}">
+        <view class="form-item">
+          <text class="label">手术名称</text>
+          <input class="input" placeholder="请输入手术名称" bindinput="bindSurgeryNameInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">手术日期</text>
+          <input class="input" placeholder="请输入手术日期" bindinput="bindSurgeryDateInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">手术机构</text>
+          <input class="input" placeholder="请输入手术机构" bindinput="bindSurgeryHospitalInput" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 既往史-外伤 -->
+    <view class="sub-section">
+      <view class="sub-section-title">既往史-外伤</view>
+      <view class="radio-group">
+        <radio-group bindchange="bindPastInjuryChange">
+          <label class="radio-item">
+            <radio value="无" checked="{{pastInjury === '无'}}" />
+            <text>无</text>
+          </label>
+          <label class="radio-item">
+            <radio value="有" checked="{{pastInjury === '有'}}" />
+            <text>有</text>
+          </label>
+        </radio-group>
+      </view>
+      <view class="form-grid" wx:if="{{pastInjury === '有'}}">
+        <view class="form-item">
+          <text class="label">外伤名称</text>
+          <input class="input" placeholder="请输入外伤名称" bindinput="bindInjuryNameInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">外伤日期</text>
+          <input class="input" placeholder="请输入外伤日期" bindinput="bindInjuryDateInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">外伤机构</text>
+          <input class="input" placeholder="请输入外伤机构" bindinput="bindInjuryHospitalInput" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 既往史-输血 -->
+    <view class="sub-section">
+      <view class="sub-section-title">既往史-输血</view>
+      <view class="radio-group">
+        <radio-group bindchange="bindPastTransfusionChange">
+          <label class="radio-item">
+            <radio value="无" checked="{{pastTransfusion === '无'}}" />
+            <text>无</text>
+          </label>
+          <label class="radio-item">
+            <radio value="有" checked="{{pastTransfusion === '有'}}" />
+            <text>有</text>
+          </label>
+        </radio-group>
+      </view>
+      <view class="form-grid" wx:if="{{pastTransfusion === '有'}}">
+        <view class="form-item">
+          <text class="label">输血原因</text>
+          <input class="input" placeholder="请输入输血原因" bindinput="bindTransfusionReasonInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">输血日期</text>
+          <input class="input" placeholder="请输入输血日期" bindinput="bindTransfusionDateInput" />
+        </view>
+        <view class="form-item">
+          <text class="label">输血机构</text>
+          <input class="input" placeholder="请输入输血机构" bindinput="bindTransfusionHospitalInput" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 家族史 -->
+  <view class="section">
+    <view class="section-title">家族史</view>
+    <view class="form-grid">
+      <view class="form-item">
+        <text class="label">父亲</text>
+        <input class="input" placeholder="请输入父亲健康状况" bindinput="bindFatherHealthInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">母亲</text>
+        <input class="input" placeholder="请输入母亲健康状况" bindinput="bindMotherHealthInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">兄弟姐妹</text>
+        <input class="input" placeholder="请输入兄弟姐妹健康状况" bindinput="bindSiblingsHealthInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">子女</text>
+        <input class="input" placeholder="请输入子女健康状况" bindinput="bindChildrenHealthInput" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 遗传病史 -->
+  <view class="section">
+    <view class="section-title">遗传病史</view>
+    <view class="radio-group">
+      <radio-group bindchange="bindGeneticHistoryChange">
+        <label class="radio-item">
+          <radio value="有" checked="{{geneticHistory === '有'}}" />
+          <text>有</text>
+        </label>
+        <label class="radio-item">
+          <radio value="无" checked="{{geneticHistory === '无'}}" />
+          <text>无</text>
+        </label>
+      </radio-group>
+    </view>
+    <view class="form-item full-width">
+      <text class="label">详细内容</text>
+      <input class="input" placeholder="请输入详细内容" bindinput="bindGeneticHistoryDetailInput" />
+    </view>
+  </view>
+
+  <!-- 残疾情况 -->
+  <view class="section">
+    <view class="section-title">残疾情况</view>
+    <view class="checkbox-group">
+      <checkbox-group bindchange="bindDisabilityChange">
+        <label class="checkbox-item">
+          <checkbox value="1" checked="{{disabilities.includes('1')}}" />
+          <text class="t1">无残疾</text>
+        </label>
+        <label class="checkbox-item" wx:if="{{!showDisabilityDetails}}">
+          <checkbox value="9" checked="{{disabilities.includes('9')}}" />
+          <text class="t1">有残疾</text>
+        </label>
+        <label class="checkbox-item" wx:if="{{showDisabilityDetails}}">
+          <checkbox value="2" checked="{{disabilities.includes('2')}}" />
+          <text class="t1">视力残疾</text>
+        </label>
+        <label class="checkbox-item" wx:if="{{showDisabilityDetails}}">
+          <checkbox value="3" checked="{{disabilities.includes('3')}}" />
+          <text class="t1">听力残疾</text>
+        </label>
+        <label class="checkbox-item" wx:if="{{showDisabilityDetails}}">
+          <checkbox value="4" checked="{{disabilities.includes('4')}}" />
+          <text class="t1">言语残疾</text>
+        </label>
+        <label class="checkbox-item" wx:if="{{showDisabilityDetails}}">
+          <checkbox value="5" checked="{{disabilities.includes('5')}}" />
+          <text class="t1">肢体残疾</text>
+        </label>
+        <label class="checkbox-item" wx:if="{{showDisabilityDetails}}">
+          <checkbox value="6" checked="{{disabilities.includes('6')}}" />
+          <text class="t1">智力残疾</text>
+        </label>
+        <label class="checkbox-item" wx:if="{{showDisabilityDetails}}">
+          <checkbox value="7" checked="{{disabilities.includes('7')}}" />
+          <text class="t1">精神残疾</text>
+        </label>
+        <label class="checkbox-item" wx:if="{{showDisabilityDetails}}">
+          <checkbox value="8" checked="{{disabilities.includes('8')}}" />
+          <text class="t1">其他残疾</text>
+        </label>
+      </checkbox-group>
+    </view>
+    <view class="form-item full-width">
+      <text class="label">详细内容</text>
+      <input class="input" placeholder="请输入详细内容" bindinput="bindDisabilityDetailInput" />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-button">
+    <button type="primary" bindtap="submitForm">提交</button>
+  </view>
+</view>

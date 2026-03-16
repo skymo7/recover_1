@@ -5,7 +5,7 @@
   <!-- 顶部欢迎区 -->
   <view class="header">
     <text class="welcome-text">欢迎使用康复居家训练指导系统</text>
-    <text class="sub-title">请选择功能模块</text>
+    <text class="sub-title">请选择以下4个图标</text>
   </view>
 
   <!-- 功能卡片网格 -->
@@ -28,7 +28,7 @@
     <view class="func-card" bindtap="navigateTo" data-page="results">
       <view class="card-icon results-icon">📊</view>
       <text class="card-title">结果</text>
-      <text class="card-desc">查看结果与医生反馈</text>
+      <text class="card-desc">查看结果和医生反馈</text>
     </view>
 
     <!-- 卡片4：康复知识共享 -->

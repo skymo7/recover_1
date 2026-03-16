@@ -48,6 +48,10 @@ Page({
 
   // 下拉刷新
   onPullDownRefresh() {
+    // 重新获取用户信息
+    this.setData({
+      userInfo: wx.getStorageSync('userInfo') || {}
+    })
     wx.stopPullDownRefresh()
   },
   /**
@@ -78,12 +82,7 @@ Page({
 
   },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
-  },
+  
 
   /**
    * 页面上拉触底事件的处理函数

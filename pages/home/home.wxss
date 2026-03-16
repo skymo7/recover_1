@@ -22,7 +22,7 @@
 }
 
 .sub-title {
-  font-size: 28rpx;
+  font-size: 35rpx;
   color: #666;
 }
 
@@ -85,14 +85,14 @@
 
 /* 卡片文字 */
 .card-title {
-  font-size: 32rpx;
+  font-size: 40rpx;
   font-weight: bold;
   color: #333;
   margin-bottom: 8rpx;
 }
 
 .card-desc {
-  font-size: 24rpx;
+  font-size: 30rpx;
   color: #999;
   text-align: center;
   line-height: 1.4;

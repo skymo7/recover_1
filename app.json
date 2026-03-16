@@ -21,27 +21,27 @@
     "onReachBottomDistance": 50
   },
   "tabBar": {
-    "list":[
+    "list": [
       {
-        "pagePath":"pages/home/home",
+        "pagePath": "pages/home/home",
         "text": "首页",
         "iconPath": "/pages/small/1.png",
         "selectedIconPath": "/pages/small/2.png"
       },
       {
-        "pagePath":"pages/load/load",
+        "pagePath": "pages/load/load",
         "text": "训练与上传",
         "iconPath": "/pages/small/3.png",
         "selectedIconPath": "/pages/small/4.png"
       },
       {
-        "pagePath":"pages/communicate/communicate",
+        "pagePath": "pages/communicate/communicate",
         "text": "康复社交",
         "iconPath": "/pages/small/5.png",
         "selectedIconPath": "/pages/small/6.png"
       },
       {
-        "pagePath":"pages/individual/individual",
+        "pagePath": "pages/individual/individual",
         "text": "个人信息",
         "iconPath": "/pages/small/5.png",
         "selectedIconPath": "/pages/small/6.png"

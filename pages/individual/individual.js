@@ -103,7 +103,7 @@ Page({
   // 查看训练结果
   viewTrainingResults() {
     wx.navigateTo({
-      url: '/pages/training/history'
+      url: '/pages/results/feedback'
     })
   },
 

@@ -1,9 +1,0 @@
-<!-- components/newbar/newbar.wxml -->
-<view class="newbar">
-  <!-- 返回按钮 -->
-  <view class="back-btn" wx:if="{{showBack}}" bindtap="goBack">
-    <text class="back-text">×</text>
-  </view>
-  <!-- 标题 -->
-  <text class="nav-title">{{title}}</text>
-</view>
