@@ -9,7 +9,8 @@
     "pages/communicate/communicate",
     "pages/individual/individual",
     "pages/index/index",
-    "pages/logs/logs"
+    "pages/logs/logs",
+    "pages/patient/register"
   ],
   "window": {
     "backgroundTextStyle": "dark",
