@@ -6,6 +6,47 @@
     <text class="subtitle">记录训练过程并上传</text>
   </view>
 
+  <!-- 患者信息展示区域 -->
+  <view class="patient-info-section">
+    <view class="section-title">患者信息</view>
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="info-label">疾病种类</text>
+        <text class="info-value">{{patientInfo.diseaseName || '未填写'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">病情严重程度</text>
+        <text class="info-value">{{patientInfo.severity || '未填写'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">身体状况</text>
+        <text class="info-value">{{patientInfo.physicalCondition || '未填写'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">预防并发症</text>
+        <text class="info-value">{{patientInfo.prevention || '未填写'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 训练方法推荐区域 -->
+  <view class="training-recommendation-section">
+    <view class="section-title">推荐训练方法</view>
+    <view class="recommendation-content">
+      <block wx:if="recommendedTraining.length > 0">
+        <block wx:for="{{recommendedTraining}}" wx:key="index">
+          <view class="training-item">
+            <text class="training-title">{{item.title}}</text>
+            <text class="training-description">{{item.description}}</text>
+          </view>
+        </block>
+      </block>
+      <block wx:else>
+        <text class="no-recommendation">暂无推荐训练方法</text>
+      </block>
+    </view>
+  </view>
+
   <!-- 训练按钮区域 -->
   <view class="training-section">
     <view class="start-btn" bindtap="onStartTraining">

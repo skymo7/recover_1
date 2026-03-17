@@ -9,7 +9,27 @@ Page({
     autoUpload: true,         // 是否自动上传
     uploadStatus: 'ready',    // ready, uploading, success, error
     uploadProgress: 0,        // 上传进度 0-100
-    showMediaOptions: false   // 是否显示媒体选择弹窗
+    showMediaOptions: false,  // 是否显示媒体选择弹窗
+    patientInfo: {            // 患者信息
+      diseaseName: '关节炎',
+      severity: '中度',
+      physicalCondition: '良好',
+      prevention: '避免过度运动，保持关节温暖'
+    },
+    recommendedTraining: [     // 推荐训练方法
+      {
+        title: '关节活动度训练',
+        description: '每天进行3次，每次10-15分钟，缓慢活动关节，避免剧烈运动'
+      },
+      {
+        title: '肌肉力量训练',
+        description: '进行轻度的肌肉收缩训练，增强关节周围肌肉力量'
+      },
+      {
+        title: '平衡训练',
+        description: '进行单脚站立等平衡训练，提高身体稳定性'
+      }
+    ]
   },
   onLoad() {
     // 检查是否有未上传的文件
@@ -17,6 +37,45 @@ Page({
     if (tempFiles) {
       this.setData({ mediaFiles: tempFiles })
     }
+    
+    // 这里可以添加从后端获取患者信息和推荐训练方法的逻辑
+    // 模拟从后端获取数据
+    this.fetchPatientInfo()
+    this.fetchRecommendedTraining()
+  },
+  
+  // 获取患者信息
+  fetchPatientInfo() {
+    // 实际项目中，这里应该从后端API获取数据
+    // 模拟数据
+    const patientInfo = {
+      diseaseName: '关节炎',
+      severity: '中度',
+      physicalCondition: '良好',
+      prevention: '避免过度运动，保持关节温暖'
+    }
+    this.setData({ patientInfo })
+  },
+  
+  // 获取推荐训练方法
+  fetchRecommendedTraining() {
+    // 实际项目中，这里应该从后端API获取数据
+    // 模拟数据
+    const recommendedTraining = [
+      {
+        title: '关节活动度训练',
+        description: '每天进行3次，每次10-15分钟，缓慢活动关节，避免剧烈运动'
+      },
+      {
+        title: '肌肉力量训练',
+        description: '进行轻度的肌肉收缩训练，增强关节周围肌肉力量'
+      },
+      {
+        title: '平衡训练',
+        description: '进行单脚站立等平衡训练，提高身体稳定性'
+      }
+    ]
+    this.setData({ recommendedTraining })
   },
 
   // 开始训练记录

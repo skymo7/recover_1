@@ -8,7 +8,80 @@
 /* 顶部标题 */
 .header {
   text-align: center;
-  margin-bottom: 60rpx;
+  margin-bottom: 40rpx;
+}
+
+/* 患者信息展示区域 */
+.patient-info-section {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 训练方法推荐区域 */
+.training-recommendation-section {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.recommendation-content {
+  min-height: 200rpx;
+}
+
+.training-item {
+  padding: 20rpx;
+  background-color: #f5f7fa;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.training-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.training-description {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+.no-recommendation {
+  text-align: center;
+  color: #999;
+  font-size: 26rpx;
+  padding: 40rpx 0;
 }
 
 .title {
