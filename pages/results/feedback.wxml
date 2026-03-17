@@ -1,2 +1,99 @@
 <!--pages/results/feedback.wxml-->
-<text>pages/results/feedback.wxml</text>
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">历史训练记录</text>
+    <text class="subtitle">查看您的训练历史和医生建议</text>
+  </view>
+
+  <!-- 筛选条件 -->
+  <view class="filter-section">
+    <view class="filter-row">
+      <view class="filter-item">
+        <text class="filter-label">时间筛选</text>
+        <picker class="filter-picker" bindchange="bindTimeFilterChange" value="{{timeFilterIndex}}" range="{{timeFilterOptions}}">
+          <view class="picker-text">{{timeFilterOptions[timeFilterIndex]}}</view>
+        </picker>
+      </view>
+      <view class="filter-item">
+        <text class="filter-label">疾病类型</text>
+        <picker class="filter-picker" bindchange="bindDiseaseFilterChange" value="{{diseaseFilterIndex}}" range="{{diseaseFilterOptions}}">
+          <view class="picker-text">{{diseaseFilterOptions[diseaseFilterIndex]}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <scroll-view class="history-list" scroll-y bindscrolltolower="onLoadMore">
+    <view wx:for="{{historyRecords}}" wx:key="id" class="history-item" bindtap="viewRecordDetail" data-id="{{item.id}}">
+      <!-- 记录时间 -->
+      <view class="record-time">
+        <text class="date">{{item.date}}</text>
+        <text class="time">{{item.time}}</text>
+      </view>
+
+      <!-- 患者上传的媒体 -->
+      <view class="patient-media">
+        <text class="section-title">患者训练记录</text>
+        <view class="media-grid">
+          <block wx:for="{{item.patientMedia}}" wx:for-item="media" wx:key="index">
+            <view class="media-item">
+              <block wx:if="{{media.type === 'image'}}">
+                <image src="{{media.url}}" mode="aspectFill" class="media-preview" />
+              </block>
+              <block wx:if="{{media.type === 'video'}}">
+                <video src="{{media.url}}" class="media-preview" controls object-fit="cover" />
+                <view class="video-duration">{{media.duration}}</view>
+              </block>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <!-- 医生建议 -->
+      <view class="doctor-feedback" wx:if="{{item.doctorFeedback}}">
+        <view class="feedback-header">
+          <text class="section-title">医生建议</text>
+          <view class="doctor-info">
+            <image src="{{item.doctorFeedback.doctor.avatar}}" class="doctor-avatar" />
+            <text class="doctor-name">{{item.doctorFeedback.doctor.name}}</text>
+            <text class="doctor-title">{{item.doctorFeedback.doctor.title}}</text>
+          </view>
+        </view>
+        <text class="feedback-content">{{item.doctorFeedback.content}}</text>
+        
+        <!-- 医生演示媒体 -->
+        <view class="doctor-media" wx:if="{{item.doctorFeedback.media && item.doctorFeedback.media.length > 0}}">
+          <text class="sub-section-title">医生演示</text>
+          <view class="media-grid">
+            <block wx:for="{{item.doctorFeedback.media}}" wx:for-item="media" wx:key="index">
+              <view class="media-item">
+                <block wx:if="{{media.type === 'image'}}">
+                  <image src="{{media.url}}" mode="aspectFill" class="media-preview" />
+                </block>
+                <block wx:if="{{media.type === 'video'}}">
+                  <video src="{{media.url}}" class="media-preview" controls object-fit="cover" />
+                  <view class="video-duration">{{media.duration}}</view>
+                </block>
+              </view>
+            </block>
+          </view>
+        </view>
+      </view>
+
+      <!-- 训练类型标签 -->
+      <view class="record-tags">
+        <view class="tag">{{item.trainingType}}</view>
+        <view class="tag">{{item.diseaseType}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{historyRecords.length === 0}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无训练记录</text>
+    <text class="empty-subtext">完成训练并上传后，记录将显示在这里</text>
+  </view>
+</view>
